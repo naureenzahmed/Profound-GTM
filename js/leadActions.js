@@ -1,6 +1,6 @@
 import { ACCOUNT_BY_ID, fmtDate } from './data.js';
 import { save } from './store.js';
-import { openCall, openCampaigns, openSnooze, localIso, fromIso, inDays } from './queueDialogs.js';
+import { openCall, openCampaigns, openSnooze, localIso, fromIso, inDays, PERSONAL } from './queueDialogs.js';
 
 // Call, Email sequence, LinkedIn, Done and Snooze, as shown on the Priority Lead List and Accounts.
 // Both pages keep what was done in the same place (store.js), so they always agree.
@@ -53,7 +53,7 @@ export function runAction(act, a, p, { mem, toast, redraw }) {
       mem.enrolled = mem.enrolled || {};
       mem.enrolled[p.id] = { ...mem.enrolled[p.id], [act]: localIso(new Date()) };
       save(mem);
-      toast(`${p.name} enrolled in ${campaign} (sample data, not sent to HubSpot)`);
+      toast(campaign === PERSONAL ? `Personalized email to ${p.name} saved as a draft (sample data, not sent to HubSpot)` : `${p.name} enrolled in ${campaign} (sample data, not sent to HubSpot)`);
       redraw();
     });
   }

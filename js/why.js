@@ -26,6 +26,7 @@ const WHY = {
       ['Leads ranked by email, marketing, and landing page engagement', 'We know who to contact first'],
       ['The context behind each account', 'More relevant outreach'],
       ['Everyone who has not been contacted yet', 'No lead is missed'],
+      ['Build personalized outreach', 'Build faster trust with leads'],
     ],
   },
   pipeline: {

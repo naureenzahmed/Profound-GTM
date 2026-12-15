@@ -200,6 +200,12 @@ button.pts:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .q-option small { display: block; color: var(--muted); font-size: 14px; }
 .q-input { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 16px; background: #fff; }
 .q-input[type="text"] { width: 100%; margin-top: 10px; }
+.q-personal { display: grid; gap: 10px; margin-top: 14px; }
+.q-personal[hidden] { display: none; }
+.q-gen { display: flex; flex-wrap: wrap; gap: 8px; }
+.q-gen .btn { font-size: 14px; }
+.q-text { width: 100%; font: inherit; font-size: 15px; line-height: 1.5; resize: vertical; min-height: 180px; }
+.q-hint { color: var(--muted); font-size: 13px; }
 .q-foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
 .q-days { display: flex; align-items: center; gap: 12px; font-size: 16px; margin: 18px 0; }
 .q-days .q-input { width: 100px; }

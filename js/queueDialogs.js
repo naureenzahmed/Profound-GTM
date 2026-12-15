@@ -1,4 +1,5 @@
 import { slotById, fmtDate } from './data.js';
+import { rng } from './rng.js';
 import { SCORING, pointsFor } from './points.js';
 
 // The pop-ups behind the Queue's buttons: Call, Email sequence, LinkedIn sequence, Snooze and points,
@@ -82,11 +83,47 @@ const CHANNELS = {
 };
 
 export function openCampaigns(channel, a, p, onContinue) {
-  pickCampaign(channel, `${p.name}, ${p.title} · ${a.name}`, CHANNELS[channel].note, campaignsFor(a, p, channel), onContinue);
+  pickCampaign(channel, `${p.name}, ${p.title} · ${a.name}`, CHANNELS[channel].note, campaignsFor(a, p, channel), onContinue,
+    channel === 'email' ? { a, p } : null);
 }
 
-// list is the campaigns to choose from, each with a name and why it fits.
-function pickCampaign(channel, who, note, list, onContinue) {
+/* ---------- A personalized email for one person ---------- */
+export const PERSONAL = 'Personalized email';
+
+// SAMPLE DATA: what we know about the person lately, made up but the same every time for each person.
+const PAGES = ['pricing page', 'Agent Analytics page', 'page for agencies', 'case study library', 'AI visibility report'];
+const TOPICS = ['how AI answers are changing search', 'getting their brand mentioned in ChatGPT', 'what AI Overviews did to their traffic', 'their team’s results in AI search this quarter', 'why SEO teams now track answer engines'];
+const ENGINES = 'ChatGPT, Perplexity, and Google’s AI answers';
+
+function draftFor(kind, a, p) {
+  const r = rng(`personal-${p.id}-${kind}`);
+  const pick = (list) => list[Math.floor(r() * list.length)];
+  // Prospects without a real name yet are greeted plainly.
+  const first = /^(Lead|Person)\b/.test(p.name) ? 'there' : p.name.split(' ')[0];
+  const sign = `\n\nBest,\n${a.owner}`;
+  const ask = `Would a 15-minute look at where ${a.name} shows up in AI answers be useful?`;
+  if (kind === 'website') {
+    const days = 1 + Math.floor(r() * 9);
+    return `Hi ${first},\n\nI noticed someone from ${a.name} spent time on our ${pick(PAGES)} ${days === 1 ? 'yesterday' : `${days} days ago`}. A lot of ${a.area.toLowerCase()} teams look at it when they want to know how often ${ENGINES} mention them.\n\n${ask}${sign}`;
+  }
+  if (kind === 'job') {
+    return `Hi ${first},\n\nCongratulations on your new role as ${p.title} at ${a.name}. The first few months are often when teams decide how to measure their brand in ${ENGINES}.\n\nHappy to share what other ${a.area.toLowerCase()} teams track in their first 90 days. ${ask}${sign}`;
+  }
+  const days = 2 + Math.floor(r() * 12);
+  return `Hi ${first},\n\nI enjoyed your LinkedIn post from ${days} days ago about ${pick(TOPICS)}. It matches what we see across ${a.area.toLowerCase()} brands: the companies that track their prompts get mentioned far more often.\n\n${ask}${sign}`;
+}
+
+const GENERATE = [['website', 'Generate based on recent interactions with the website'], ['job', 'Generate based on recent job change'], ['linkedin', 'Generate based on recent LinkedIn post']];
+const personalHtml = () => `
+  <div class="q-personal" hidden>
+    <div class="q-gen">${GENERATE.map(([k, l]) => `<button class="btn" type="button" data-gen="${k}">${l}</button>`).join('')}</div>
+    <textarea class="q-input q-text" rows="9" placeholder="Write the email, or generate one from the buttons above" aria-label="Personalized email"></textarea>
+    <small class="q-hint">Sample data. Check the facts in a generated email before you send it.</small>
+  </div>`;
+
+// list is the campaigns to choose from, each with a name and why it fits. personal, when given, adds a
+// fifth choice: one email written for that person.
+function pickCampaign(channel, who, note, list, onContinue, personal = null) {
   let picked = null;
   const { dlg, ready } = openDialog({
     title: CHANNELS[channel].title,
@@ -95,10 +132,27 @@ function pickCampaign(channel, who, note, list, onContinue) {
       <p class="q-note">${note}</p>
       <fieldset class="q-options"><legend class="sr">Campaign</legend>
         ${list.map((x, i) => option('campaign', i, x.name, x.why)).join('')}
-      </fieldset>`,
-    onContinue: () => onContinue(picked.name),
+        ${personal ? option('campaign', 'personal', PERSONAL, 'Write one email just for this person, or generate it from what they did lately') : ''}
+      </fieldset>
+      ${personal ? personalHtml() : ''}`,
+    onContinue: () => onContinue(picked === PERSONAL ? PERSONAL : picked.name, picked === PERSONAL ? text.value.trim() : ''),
   });
-  dlg.addEventListener('change', (e) => { picked = list[e.target.value]; ready(true); });
+  const box = dlg.querySelector('.q-personal');
+  const text = dlg.querySelector('.q-text');
+  const check = () => ready(picked === PERSONAL ? Boolean(text.value.trim()) : Boolean(picked));
+  dlg.addEventListener('change', (e) => {
+    if (e.target.name !== 'campaign') return;
+    picked = e.target.value === 'personal' ? PERSONAL : list[e.target.value];
+    if (box) box.hidden = picked !== PERSONAL;
+    if (picked === PERSONAL) text.focus();
+    check();
+  });
+  text?.addEventListener('input', check);
+  dlg.querySelectorAll('[data-gen]').forEach((b) => b.addEventListener('click', () => {
+    text.value = draftFor(b.dataset.gen, personal.a, personal.p);
+    dlg.querySelectorAll('[data-gen]').forEach((x) => x.classList.toggle('dark', x === b));
+    check();
+  }));
 }
 
 /* ---------- One rep's weekly run ---------- */
