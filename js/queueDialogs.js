@@ -122,7 +122,7 @@ function factsFor(a, p) {
   const topic = pick(TOPICS);
   const when = visit === 1 ? 'yesterday' : `${visit} days ago`;
   const area = a.area.toLowerCase();
-  // idea is the suggestion shown to the GTM lead; line is what goes in the message when they pick it.
+  // idea is the suggestion shown to the GTM associate; line is what goes in the message when they pick it.
   return {
     website: { idea: `Someone from ${a.name} looked at our ${page} ${when}. You could ask what they were hoping to find there.`, line: `I noticed someone from ${a.name} spent time on our ${page} ${when}.` },
     job: { idea: `They are new in their role as ${p.title}. You could congratulate them and offer what other ${area} teams track in their first 90 days.`, line: `Congratulations on your new role as ${p.title} at ${a.name}.` },
@@ -130,7 +130,7 @@ function factsFor(a, p) {
   };
 }
 
-// The GTM lead's notes and feedback, read line by line. A line that asks for a change in style changes the
+// The GTM associate's notes and feedback, read line by line. A line that asks for a change in style changes the
 // style; "mention ..." or any other line is said in the email. Later lines win over earlier ones.
 const SOURCE_WORDS = { website: /website|visit|page/, job: /job|role|promot/, linkedin: /linkedin|post/ };
 // Notes are written about the lead, but the email speaks to them.

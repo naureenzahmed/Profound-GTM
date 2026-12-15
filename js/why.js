@@ -53,7 +53,7 @@ const WHY = {
     points: [
       ['Heat map of our territories', 'We find new leads faster'],
       ['Pull analytics, filters, correlations, and qualification', 'Higher hit rates'],
-      ['Results by GTM lead and by state', 'We fill the gaps in our coverage'],
+      ['Results by GTM associate and by state', 'We fill the gaps in our coverage'],
     ],
   },
   enrichment: {

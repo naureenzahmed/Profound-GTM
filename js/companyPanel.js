@@ -51,7 +51,7 @@ function sampleContacts(name) {
   });
 }
 
-// who is the person at the company, lead the GTM lead.
+// who is the person at the company, lead the GTM associate.
 const ACTIVITIES = {
   emailed: { label: 'Emailed', text: ({ who, lead }) => `${lead} sent ${who} an email.` },
   liked: { label: 'Liked a post on LinkedIn', text: ({ who }) => `${who} liked one of our posts on LinkedIn.` },
@@ -174,7 +174,7 @@ function panelHtml() {
         ${field('phone', 'Phone number', 'type="tel"')}
         ${field('email', 'Email', 'type="email"')}
         ${field('place', 'State', 'list="ci-places"')}
-        <label class="ci-field"><span>Assigned GTM lead</span>
+        <label class="ci-field"><span>Assigned GTM associate</span>
           <select name="lead">${about.lead ? '' : '<option value="">Not assigned</option>'}${REPS.map((x) => `<option ${x === about.lead ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
         ${options('ci-competitors', COMPETITORS)}${options('ci-territories', TERRITORIES)}${options('ci-places', PLACES.map((p) => p.place))}
       </form>

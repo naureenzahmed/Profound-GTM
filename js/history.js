@@ -4,11 +4,11 @@ import { rng } from './rng.js';
 
 // Everything done at each account and how much it looked at us, with the day it happened. The Analysis Table
 // and GTM team activity on Performance count from here, and so does Enrichment and Sequencing.
-// SAMPLE DATA: all of it is made up, apart from each account's GTM lead.
+// SAMPLE DATA: all of it is made up, apart from each account's GTM associate.
 
 // How likely an account was worked at all.
 const WORKED = { Unaware: 0.4, Aware: 0.75, Engaged: 0.9, Hot: 1 };
-// Each GTM lead leans on a different channel: the chance of [calling, emailing, using LinkedIn].
+// Each GTM associate leans on a different channel: the chance of [calling, emailing, using LinkedIn].
 const STYLE = [[0.75, 0.5, 0.35], [0.4, 0.8, 0.4], [0.35, 0.45, 0.8], [0.6, 0.6, 0.55], [0.5, 0.35, 0.7], [0.7, 0.75, 0], [0.45, 0.7, 0.5]];
 
 // The sample activity starts here, and every account has some for each 30 days since.
@@ -82,7 +82,7 @@ export function history() {
   return made;
 }
 
-// The day each email sequence was started, for every GTM lead.
+// The day each email sequence was started, for every GTM associate.
 let started;
 export function emailsStarted() {
   if (started) return started;

@@ -33,13 +33,13 @@ const QUALIFY = [
     name: 'MQL', full: 'Marketing qualified lead',
     lead: 'A company that fits us and has shown interest on its own. All three must be true:',
     rules: ['It is a company in the United States', 'We know its industry and size, so we can match it to an offering', 'In the last 30 days, someone there visited our website, searched for us on Google, or interacted with one of our posts'],
-    next: 'A GTM lead reaches out within one working day.',
+    next: 'A GTM associate reaches out within one working day.',
   },
   {
     name: 'SQL', full: 'Sales qualified lead',
-    lead: 'An MQL that a GTM lead has spoken to and accepted. All three must be true:',
+    lead: 'An MQL that a GTM associate has spoken to and accepted. All three must be true:',
     rules: ['We have spoken to a decision maker, buyer, or influencer', 'They have confirmed a need for the offering we matched them to', 'They have confirmed at least one more of budget, authority, or timeline'],
-    next: 'The GTM lead books a discovery meeting, and the company becomes a deal once it is booked.',
+    next: 'The GTM associate books a discovery meeting, and the company becomes a deal once it is booked.',
   },
 ];
 
@@ -76,7 +76,7 @@ function movesTable(moved) {
   return `
     <div class="table-wrap">
       <table class="data">
-        <thead><tr><th>Company</th><th>What happened</th><th>From</th><th>To</th><th class="r">First-year value</th><th>When</th><th>GTM lead</th></tr></thead>
+        <thead><tr><th>Company</th><th>What happened</th><th>From</th><th>To</th><th class="r">First-year value</th><th>When</th><th>GTM associate</th></tr></thead>
         <tbody>${rows.map((d) => `
           <tr><td>${companyCell(d)}</td><td><span class="chip tiny wp-${MOVES[moveOf(d)].cls}">${MOVES[moveOf(d)].label}</span></td>
             <td class="muted">${d.from || 'None'}</td><td>${d.status || 'No status'}</td><td class="r">${money(d.value)}</td>
@@ -90,7 +90,7 @@ function dealTable(list, shown, key, none) {
   return `
     <div class="table-wrap">
       <table class="data">
-        <thead><tr><th>Company</th><th>Best fit</th><th>Stage</th><th class="r">Days in stage</th><th class="r">First-year value</th><th class="r">Expected revenue</th><th>At risk</th><th>Last activity</th><th>GTM lead</th></tr></thead>
+        <thead><tr><th>Company</th><th>Best fit</th><th>Stage</th><th class="r">Days in stage</th><th class="r">First-year value</th><th class="r">Expected revenue</th><th>At risk</th><th>Last activity</th><th>GTM associate</th></tr></thead>
         <tbody>${list.slice(0, shown).map((d) => `
           <tr><td>${companyCell(d)}</td><td>${fitOf(d.a).name}</td><td>${d.status}</td><td class="r">${d.days}</td><td class="r">${money(d.value)}</td><td class="r">${money(d.expected)}</td>
             <td>${riskChips(d) || '<span class="dash">No</span>'}</td><td class="muted">${d.a.activity ? ago(d.a.activity.daysAgo) : 'None in 30 days'}</td><td class="nowrap">${d.a.owner}</td></tr>`).join('') || `<tr><td colspan="9" class="empty-row">${none}</td></tr>`}
@@ -117,7 +117,7 @@ export function renderPipeline(el, { search }) {
     <h1>Weekly Pipeline</h1>
     ${whyHtml('pipeline')}
     <div class="q-filters">
-      ${select('owner', 'GTM lead', 'Everyone', REPS.map((r) => [r, r]))}
+      ${select('owner', 'GTM associate', 'Everyone', REPS.map((r) => [r, r]))}
       ${select('offering', 'Offering', 'All offerings', Object.entries(OFFERINGS).map(([k, o]) => [k, o.name]))}
       <span class="wp-week">Week of ${shortDate(daysBack(WEEK - 1))} to ${fmtDate(TODAY)}</span>
     </div>
@@ -172,6 +172,6 @@ export function renderPipeline(el, { search }) {
   }));
   el.querySelectorAll('[data-more]').forEach((b) => b.addEventListener('click', () => { ui[b.dataset.more] += PAGE; redraw(); }));
   el.querySelector('[data-export]').addEventListener('click', () => downloadCsv(`deals-${isoDate(TODAY)}.csv`,
-    ['Company', 'Industry', 'Best fit', 'Stage', 'Days in stage', 'First-year value', 'Chance of signing', 'Expected revenue', 'At risk', 'GTM lead'],
+    ['Company', 'Industry', 'Best fit', 'Stage', 'Days in stage', 'First-year value', 'Chance of signing', 'Expected revenue', 'At risk', 'GTM associate'],
     listed.map((d) => [d.a.name, d.a.area, fitOf(d.a).name, d.status, d.days, d.value, `${ODDS[d.status] * 100}%`, d.expected, d.risks.join(', ') || 'No', d.a.owner])));
 }

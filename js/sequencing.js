@@ -63,7 +63,7 @@ const ACTIVITY = new Map(EVERYONE.map((rep) => {
   return [rep, days];
 }));
 
-// Total of one measure for some reps, from one day up to but not including another. A GTM lead's email
+// Total of one measure for some reps, from one day up to but not including another. A GTM associate's email
 // sequences are the ones on Performance, so both pages always show the same.
 function total(reps, metric, from, to) {
   const [first, end] = [from, to].map((d) => dayNumber(isoDate(d)));
@@ -179,7 +179,7 @@ function drawOverTime(el) {
     </div>
     <div class="pf-legend sq-legend" role="group" aria-label="Reps on the charts">${SERIES.map((s) => `<button type="button" class="sq-name${ui.hidden.has(s.name) ? ' off' : ''}" data-rep="${s.name}" aria-pressed="${ui.focus === s.name}"><i style="background:${s.color}"></i>${s.name}</button>`).join('')}</div>
     <div class="sq-two">
-      ${chartCard('email', 'HubSpot', periods, 'We count each sequence when it starts in HubSpot and credit it to whoever owned the contact at the time. If the contact had no owner, it shows as Unassigned. The GTM leads’ sequences are the same ones that are on Performance.')}
+      ${chartCard('email', 'HubSpot', periods, 'We count each sequence when it starts in HubSpot and credit it to whoever owned the contact at the time. If the contact had no owner, it shows as Unassigned. The GTM associates’ sequences are the same ones that are on Performance.')}
       ${chartCard('sent', 'HeyReach', periods, 'From each rep’s LinkedIn sender account in HeyReach, across all their campaigns. A quarter is the sum of its three months.')}
     </div>
     <section class="sq-card sq-table">

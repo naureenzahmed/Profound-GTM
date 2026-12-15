@@ -10,53 +10,53 @@ import { CUSTOMERS } from './customer-list.js';
 
 // SAMPLE DATA: the names are our real team, but everything else here (roles, hours, accounts, start dates) is made up, so replace it with real
 // figures.
-// hours: a typical week's committed hours, split by kind of work.
+// hours: a typical week's committed hours, split by kind of work. GTM Associates mostly prospect, as in their job post.
 // weeks: committed hours for each of the next six weeks (WEEKS below). Add away: 2 to show someone as on
 // leave in the third of them.
 const PEOPLE = [
   {
     name: 'Kate Della Pietra', role: 'GTM Associate',
-    hours: { onboarding: 6, renewals: 12, support: 12, checkins: 8 },
+    hours: { prospecting: 18, onboarding: 4, renewals: 6, support: 6, checkins: 4 },
     weeks: [38, 40, 30, 38, 36, 36],
   },
   {
     name: 'Katrina Winfield', role: 'GTM Associate',
-    hours: { onboarding: 4, renewals: 8, support: 10, checkins: 6 },
+    hours: { prospecting: 14, onboarding: 4, renewals: 4, support: 4, checkins: 2 },
     weeks: [30, 32, 22, 30, 34, 32],
   },
   {
     name: 'Rosanna Gao', role: 'GTM Enablement',
-    hours: { onboarding: 2, renewals: 6, support: 12, checkins: 4 },
+    hours: { prospecting: 0, onboarding: 2, renewals: 6, support: 12, checkins: 4 },
     weeks: [24, 24, 18, 26, 28, 28],
   },
   {
     name: 'Joe Stephan', role: 'GTM Associate Manager',
-    hours: { onboarding: 12, renewals: 10, support: 14, checkins: 8 },
+    hours: { prospecting: 0, onboarding: 12, renewals: 10, support: 14, checkins: 8 },
     weeks: [44, 46, 32, 44, 42, 40],
   },
   {
     name: 'Jessica Wong', role: 'GTM Enablement',
-    hours: { onboarding: 4, renewals: 10, support: 10, checkins: 6 },
+    hours: { prospecting: 0, onboarding: 4, renewals: 10, support: 10, checkins: 6 },
     weeks: [30, 32, 24, 30, 30, 32],
   },
   {
     name: 'Nick Phillips', role: 'GTM Associate Manager',
-    hours: { onboarding: 4, renewals: 12, support: 12, checkins: 8 },
+    hours: { prospecting: 0, onboarding: 4, renewals: 12, support: 12, checkins: 8 },
     weeks: [36, 38, 28, 36, 36, 34],
   },
   {
     name: 'John Moutopoulos', role: 'GTM Associate',
-    hours: { onboarding: 14, renewals: 4, support: 6, checkins: 4 },
+    hours: { prospecting: 14, onboarding: 8, renewals: 2, support: 2, checkins: 2 },
     weeks: [28, 30, 22, 34, 34, 30],
   },
   {
     name: 'Mitch Thompson', role: 'GTM Associate',
-    hours: { onboarding: 6, renewals: 2, support: 8, checkins: 2 },
+    hours: { prospecting: 10, onboarding: 4, renewals: 0, support: 4, checkins: 0 },
     weeks: [18, 20, 12, 22, 24, 26],
   },
   {
     name: 'Nicholas Jeffrey', role: 'GTM Associate',
-    hours: { onboarding: 2, renewals: 8, support: 14, checkins: 6 },
+    hours: { prospecting: 16, onboarding: 2, renewals: 4, support: 6, checkins: 2 },
     weeks: [30, 30, 20, 28, 30, 30],
   },
 ];
@@ -67,7 +67,7 @@ const FULL_WEEK = 40;
 const ROLE_TIME = {
   'GTM Associate Manager': [6, 'managing the GTM team'],
   'GTM Enablement': [4, 'setting up the GTM systems and operations'],
-  'GTM Associate': [4, 'outbound prospecting and booking meetings'],
+  'GTM Associate': [2, 'training and admin'],
 };
 // The customers are shared out in the order they joined.
 const TEAM = PEOPLE.map((m, i) => {
@@ -87,6 +87,8 @@ const onboardings = () => allDeals(load()).filter((d) => d.status === SIGNED).so
   .map((d, i) => ({ company: d.a.name, who: ONBOARDERS[i % ONBOARDERS.length], start: 7 * (i + 1) })).filter((o) => o.start <= WEEKS[WEEKS.length - 1]);
 
 const WORK = [
+  // GTM Associates spend most of their week here: finding prospects, outreach and booking meetings.
+  { key: 'prospecting', label: 'Outbound prospecting & meetings', color: '#6a4ce2' },
   { key: 'onboarding', label: 'Onboarding', color: '#1d5560' },
   { key: 'renewals', label: 'Renewals & expansion', color: '#171717' },
   { key: 'support', label: 'Support & escalations', color: '#c25a1f' },
