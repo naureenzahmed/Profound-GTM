@@ -17,9 +17,10 @@ const daysUntil = (d) => Math.round((d - inDays(0)) / 864e5);
 
 /* ---------- Shared pop-up ---------- */
 // Without onContinue it is only for reading, so it has a single Close button.
-function openDialog({ title, who, body, onContinue }) {
+// wide makes room for a table; go is the label on the Continue button.
+export function openDialog({ title, who, body, onContinue, wide = false, go = 'Continue' }) {
   const dlg = document.createElement('dialog');
-  dlg.className = 'q-dialog';
+  dlg.className = `q-dialog${wide ? ' wide' : ''}`;
   dlg.setAttribute('aria-labelledby', 'q-dialog-title');
   dlg.innerHTML = `
     <form method="dialog">
@@ -30,7 +31,7 @@ function openDialog({ title, who, body, onContinue }) {
       ${body}
       <div class="q-foot">
         ${onContinue ? `<button class="btn" type="button" data-cancel>Cancel</button>
-        <button class="btn dark" type="submit" disabled>Continue</button>` : '<button class="btn dark" type="button" data-cancel>Close</button>'}
+        <button class="btn dark" type="submit" disabled>${go}</button>` : '<button class="btn dark" type="button" data-cancel>Close</button>'}
       </div>
     </form>`;
   document.body.appendChild(dlg);
@@ -84,45 +85,122 @@ const CHANNELS = {
 
 export function openCampaigns(channel, a, p, onContinue) {
   pickCampaign(channel, `${p.name}, ${p.title} · ${a.name}`, CHANNELS[channel].note, campaignsFor(a, p, channel), onContinue,
-    channel === 'email' ? { a, p } : null);
+    { a, p, channel });
 }
 
 /* ---------- A personalized email for one person ---------- */
-export const PERSONAL = 'Personalized email';
+export const PERSONAL = 'personal';
+const WORD = { email: 'email', linkedin: 'LinkedIn message' };
 
 // SAMPLE DATA: what we know about the person lately, made up but the same every time for each person.
 const PAGES = ['pricing page', 'Agent Analytics page', 'page for agencies', 'case study library', 'AI visibility report'];
 const TOPICS = ['how AI answers are changing search', 'getting their brand mentioned in ChatGPT', 'what AI Overviews did to their traffic', 'their team’s results in AI search this quarter', 'why SEO teams now track answer engines'];
-const ENGINES = 'ChatGPT, Perplexity, and Google’s AI answers';
+const SOURCES = [['website', 'From their website visits'], ['job', 'From their job change'], ['linkedin', 'From their LinkedIn post']];
 
-function draftFor(kind, a, p) {
-  const r = rng(`personal-${p.id}-${kind}`);
+function factsFor(a, p) {
+  const r = rng(`personal-${p.id}`);
   const pick = (list) => list[Math.floor(r() * list.length)];
-  // Prospects without a real name yet are greeted plainly.
-  const first = /^(Lead|Person)\b/.test(p.name) ? 'there' : p.name.split(' ')[0];
-  const sign = `\n\nBest,\n${a.owner}`;
-  const ask = `Would a 15-minute look at where ${a.name} shows up in AI answers be useful?`;
-  if (kind === 'website') {
-    const days = 1 + Math.floor(r() * 9);
-    return `Hi ${first},\n\nI noticed someone from ${a.name} spent time on our ${pick(PAGES)} ${days === 1 ? 'yesterday' : `${days} days ago`}. A lot of ${a.area.toLowerCase()} teams look at it when they want to know how often ${ENGINES} mention them.\n\n${ask}${sign}`;
-  }
-  if (kind === 'job') {
-    return `Hi ${first},\n\nCongratulations on your new role as ${p.title} at ${a.name}. The first few months are often when teams decide how to measure their brand in ${ENGINES}.\n\nHappy to share what other ${a.area.toLowerCase()} teams track in their first 90 days. ${ask}${sign}`;
-  }
-  const days = 2 + Math.floor(r() * 12);
-  return `Hi ${first},\n\nI enjoyed your LinkedIn post from ${days} days ago about ${pick(TOPICS)}. It matches what we see across ${a.area.toLowerCase()} brands: the companies that track their prompts get mentioned far more often.\n\n${ask}${sign}`;
+  const visit = 1 + Math.floor(r() * 9);
+  const posted = 2 + Math.floor(r() * 12);
+  const page = pick(PAGES);
+  const topic = pick(TOPICS);
+  const when = visit === 1 ? 'yesterday' : `${visit} days ago`;
+  const area = a.area.toLowerCase();
+  // idea is the suggestion shown to the GTM lead; line is what goes in the message when they pick it.
+  return {
+    website: { idea: `Someone from ${a.name} looked at our ${page} ${when}. You could ask what they were hoping to find there.`, line: `I noticed someone from ${a.name} spent time on our ${page} ${when}.` },
+    job: { idea: `They are new in their role as ${p.title}. You could congratulate them and offer what other ${area} teams track in their first 90 days.`, line: `Congratulations on your new role as ${p.title} at ${a.name}.` },
+    linkedin: { idea: `They posted on LinkedIn about ${topic}. You could reply with what we see across ${area} brands.`, line: `I enjoyed your LinkedIn post from ${posted} days ago about ${topic}.` },
+  };
 }
 
-const GENERATE = [['website', 'Generate based on recent interactions with the website'], ['job', 'Generate based on recent job change'], ['linkedin', 'Generate based on recent LinkedIn post']];
-const personalHtml = () => `
+// The GTM lead's notes and feedback, read line by line. A line that asks for a change in style changes the
+// style; "mention ..." or any other line is said in the email. Later lines win over earlier ones.
+const SOURCE_WORDS = { website: /website|visit|page/, job: /job|role|promot/, linkedin: /linkedin|post/ };
+// Notes are written about the lead, but the email speaks to them.
+const toYou = (t) => t.replace(/\btheir\b/gi, 'your').replace(/\bthey're\b/gi, 'you’re').replace(/\bthey\b/gi, 'you').replace(/\bthem\b/gi, 'you');
+const sentence = (t) => { const s = toYou(t.trim().replace(/\s+/g, ' ')); return s ? s[0].toUpperCase() + s.slice(1) + (/[.!?]$/.test(s) ? '' : '.') : ''; };
+
+function readNotes(text, style) {
+  for (const raw of text.split(/\n|;/)) {
+    const line = raw.trim();
+    const l = line.toLowerCase();
+    if (!line) continue;
+    let m;
+    if ((m = l.match(/^(?:don'?t|do not|no|remove|drop|skip)\s+(?:mention\s+)?(?:the\s+)?(.+)/)) && Object.values(SOURCE_WORDS).some((w) => w.test(m[1]))) {
+      for (const [k, w] of Object.entries(SOURCE_WORDS)) if (w.test(m[1])) { style.drop.add(k); style.applied.push(`Left out the ${k === 'job' ? 'job change' : k === 'linkedin' ? 'LinkedIn post' : 'website visit'}`); }
+    } else if (/\b(short|shorter|brief|concise|cut|tighter)\b/.test(l)) { style.length = 'short'; style.applied.push('Shorter'); }
+    else if (/\b(longer|more detail|expand|elaborate)\b/.test(l)) { style.length = 'long'; style.applied.push('Longer'); }
+    else if (/\b(formal|professional)\b/.test(l)) { style.tone = 'formal'; style.applied.push('More formal'); }
+    else if (/\b(casual|friendly|friendlier|warm|warmer|informal|relaxed)\b/.test(l)) { style.tone = 'friendly'; style.applied.push('Friendlier'); }
+    else if (/\b(no (cta|ask)|no call to action)\b/.test(l)) { style.cta = 'none'; style.applied.push('No ask at the end'); }
+    else if (/\b(no (call|meeting)|soft(er)? ask|don'?t ask for a (call|meeting)|less pushy)\b/.test(l)) { style.cta = 'soft'; style.applied.push('A softer ask'); }
+    else if ((m = line.match(/^(?:please\s+)?(?:mention|talk about|bring up|include|add|say)\s+(?:that\s+)?(.+)/i))) { style.points.push(sentence(`I also wanted to mention ${m[1].trim()}`)); style.applied.push(`Added: ${m[1].trim()}`); }
+    else if (/^(make|keep|be|write|sound|use|change|rewrite|try)\b/.test(l)) style.skipped.push(line);
+    else { style.points.push(sentence(line)); style.applied.push(`Added: ${line}`); }
+  }
+  return style;
+}
+
+function writeEmail(a, p, sources, notes, feedback, channel) {
+  const style = { tone: '', length: '', cta: 'meeting', points: [], drop: new Set(), applied: [], skipped: [] };
+  readNotes(notes, style);
+  style.applied = []; // only feedback is listed as a change
+  style.skipped = [];
+  for (const f of feedback) readNotes(f, style);
+  const facts = factsFor(a, p);
+  const named = !/^(Lead|Person)\b/.test(p.name);
+  const first = p.name.split(' ')[0];
+  const hello = style.tone === 'formal' ? (named ? `Dear ${first},` : 'Hello,') : style.tone === 'friendly' ? `Hey ${named ? first : 'there'},` : `Hi ${named ? first : 'there'},`;
+  const opening = SOURCES.map(([k]) => k).filter((k) => sources.has(k) && !style.drop.has(k)).map((k) => facts[k].line);
+  const why = style.tone === 'friendly'
+    ? `Lots of ${a.area.toLowerCase()} teams are curious how often ChatGPT, Perplexity, and Google’s AI answers bring them up, and who shows up instead.`
+    : `Many ${a.area.toLowerCase()} teams want to know how often ChatGPT, Perplexity, and Google’s AI answers mention them, and which competitors appear instead.`;
+  const more = `Profound tracks this across 11 answer engines and shows which pages and sources AI answers rely on, so the team knows what to fix first.`;
+  const ask = {
+    meeting: style.tone === 'formal' ? `Would you be open to a 15-minute call to review where ${a.name} appears in AI answers?` : `Would a 15-minute look at where ${a.name} shows up in AI answers be useful?`,
+    soft: `If it would help, I can send a short report on where ${a.name} shows up in AI answers. No call needed.`,
+    none: '',
+  }[style.cta];
+  const body = [
+    opening.join(' '),
+    style.length === 'short' ? '' : why,
+    style.length === 'long' ? more : '',
+    style.points.join(' '),
+    ask,
+  ].filter(Boolean);
+  if (!body.length) body.push(why);
+  const sign = style.tone === 'formal' ? 'Best regards,' : style.tone === 'friendly' ? 'Thanks,' : 'Best,';
+  // LinkedIn already shows who sent it, so a message has no sign-off.
+  const end = channel === 'linkedin' ? [] : [`${sign}\n${a.owner}`];
+  return { text: [hello, ...body, ...end].join('\n\n'), applied: style.applied, skipped: style.skipped };
+}
+
+const personalHtml = (word, a, p) => `
   <div class="q-personal" hidden>
-    <div class="q-gen">${GENERATE.map(([k, l]) => `<button class="btn" type="button" data-gen="${k}">${l}</button>`).join('')}</div>
-    <textarea class="q-input q-text" rows="9" placeholder="Write the email, or generate one from the buttons above" aria-label="Personalized email"></textarea>
-    <small class="q-hint">Sample data. Check the facts in a generated email before you send it.</small>
+    <div class="q-ideas" role="group" aria-labelledby="q-ideas-title">
+      <p class="q-field" id="q-ideas-title">Ideas to start from <small>Pick any that fit, or none</small></p>
+      ${SOURCES.map(([k, l]) => `<button type="button" class="q-idea" data-idea="${k}" aria-pressed="false"><span>${l}</span>${factsFor(a, p)[k].idea}</button>`).join('')}
+    </div>
+    <label class="q-field">Notes and instructions
+      <textarea class="q-input q-notes" rows="3" placeholder="A few quick lines: what to say, what to leave out, and how it should sound. For example: mention their webinar next week. Keep it short."></textarea>
+    </label>
+    <button class="btn dark q-generate" type="button">Generate ${word === 'email' ? 'email' : 'message'}</button>
+    <div class="q-draft" hidden>
+      <label class="q-field">${word === 'email' ? 'Email' : 'Message'}
+        <textarea class="q-input q-text" rows="10"></textarea>
+      </label>
+      <p class="q-applied" aria-live="polite"></p>
+      <div class="q-feedback">
+        <input class="q-input" type="text" placeholder="Feedback, for example: make it friendlier, or don’t ask for a call" aria-label="Feedback on the ${word}" />
+        <button class="btn" type="button" data-regen>Regenerate</button>
+      </div>
+    </div>
+    <small class="q-hint">Sample data. The facts about the person are made up, and this prototype writes the ${word} from a template, not an AI model. Check it before you send.</small>
   </div>`;
 
 // list is the campaigns to choose from, each with a name and why it fits. personal, when given, adds a
-// fifth choice: one email written for that person.
+// fourth choice: one email written for that person.
 function pickCampaign(channel, who, note, list, onContinue, personal = null) {
   let picked = null;
   const { dlg, ready } = openDialog({
@@ -132,9 +210,9 @@ function pickCampaign(channel, who, note, list, onContinue, personal = null) {
       <p class="q-note">${note}</p>
       <fieldset class="q-options"><legend class="sr">Campaign</legend>
         ${list.map((x, i) => option('campaign', i, x.name, x.why)).join('')}
-        ${personal ? option('campaign', 'personal', PERSONAL, 'Write one email just for this person, or generate it from what they did lately') : ''}
+        ${personal ? option('campaign', 'personal', `Personalized ${WORD[channel]}`, `Write a few notes, and generate one ${WORD[channel]} just for this person`) : ''}
       </fieldset>
-      ${personal ? personalHtml() : ''}`,
+      ${personal ? personalHtml(WORD[channel], personal.a, personal.p) : ''}`,
     onContinue: () => onContinue(picked === PERSONAL ? PERSONAL : picked.name, picked === PERSONAL ? text.value.trim() : ''),
   });
   const box = dlg.querySelector('.q-personal');
@@ -144,15 +222,33 @@ function pickCampaign(channel, who, note, list, onContinue, personal = null) {
     if (e.target.name !== 'campaign') return;
     picked = e.target.value === 'personal' ? PERSONAL : list[e.target.value];
     if (box) box.hidden = picked !== PERSONAL;
-    if (picked === PERSONAL) text.focus();
+    if (picked === PERSONAL) dlg.querySelector('.q-notes').focus();
     check();
   });
-  text?.addEventListener('input', check);
-  dlg.querySelectorAll('[data-gen]').forEach((b) => b.addEventListener('click', () => {
-    text.value = draftFor(b.dataset.gen, personal.a, personal.p);
-    dlg.querySelectorAll('[data-gen]').forEach((x) => x.classList.toggle('dark', x === b));
+  if (!personal) return;
+
+  let feedback = [];
+  const notes = dlg.querySelector('.q-notes');
+  const input = dlg.querySelector('.q-feedback input');
+  const applied = dlg.querySelector('.q-applied');
+  const generate = () => {
+    const sources = new Set([...dlg.querySelectorAll('.q-idea[aria-pressed="true"]')].map((x) => x.dataset.idea));
+    const out = writeEmail(personal.a, personal.p, sources, notes.value, feedback, channel);
+    text.value = out.text;
+    dlg.querySelector('.q-draft').hidden = false;
+    applied.textContent = [
+      out.applied.length ? `Changed: ${out.applied.join(' · ')}` : '',
+      out.skipped.length ? `Not changed, so edit it yourself: ${out.skipped.join(' · ')}` : '',
+    ].filter(Boolean).join('. ');
     check();
-  }));
+  };
+  dlg.querySelectorAll('.q-idea').forEach((b) => b.addEventListener('click', () => b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'))));
+  dlg.querySelector('.q-generate').addEventListener('click', () => { feedback = []; generate(); });
+  const regenerate = () => { if (input.value.trim()) feedback.push(input.value.trim()); input.value = ''; generate(); input.focus(); };
+  dlg.querySelector('[data-regen]').addEventListener('click', regenerate);
+  // Enter in the feedback bar regenerates instead of sending the form.
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); regenerate(); } });
+  text.addEventListener('input', check);
 }
 
 /* ---------- One rep's weekly run ---------- */

@@ -36,6 +36,7 @@ export const REFERRAL = { commission: 0.2 };
 const STACK = [
   { name: 'HubSpot', use: 'CRM and email sequencing' },
   { name: 'HeyReach', use: 'LinkedIn messaging' },
+  { name: 'Clay', use: 'Data enrichment and lead research' },
   { name: 'LinkedIn' },
   { name: 'Nooks', use: 'Online calling and AI dialer' },
   { name: 'Sybill', use: 'Sales call notes and follow-ups' },

@@ -53,7 +53,7 @@ export function runAction(act, a, p, { mem, toast, redraw }) {
       mem.enrolled = mem.enrolled || {};
       mem.enrolled[p.id] = { ...mem.enrolled[p.id], [act]: localIso(new Date()) };
       save(mem);
-      toast(campaign === PERSONAL ? `Personalized email to ${p.name} saved as a draft (sample data, not sent to HubSpot)` : `${p.name} enrolled in ${campaign} (sample data, not sent to HubSpot)`);
+      toast(campaign === PERSONAL ? `Personalized ${act === 'email' ? 'email' : 'LinkedIn message'} to ${p.name} saved as a draft (sample data, not sent to ${act === 'email' ? 'HubSpot' : 'HeyReach'})` : `${p.name} enrolled in ${campaign} (sample data, not sent to HubSpot)`);
       redraw();
     });
   }
