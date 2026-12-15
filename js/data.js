@@ -1,4 +1,4 @@
-// Sample data, anonymized: tech companies in the United States, named Tech Company N, with Person N. The GTM leads are in team.js. Replace with HubSpot data once connected.
+// Sample data, anonymized: companies in the United States, named Company N, with Person N. The GTM leads are in team.js. Replace with HubSpot data once connected.
 import { GTM_LEADS } from './team.js';
 import { rng } from './rng.js';
 
@@ -63,7 +63,7 @@ export const SLOTS = [
 ];
 
 export const REPS = GTM_LEADS;
-export const ME = 'Morgan Reyes'; // who is signed in
+export const ME = 'GTM Lead 2'; // who is signed in
 
 // Each slot's LinkedIn sequence is owned by one GTM lead.
 SLOTS.forEach((s, i) => {
@@ -99,7 +99,7 @@ const pickArea = () => {
 };
 
 // Addresses end in .example, which never belongs to anyone.
-export const companyName = (n) => `Tech Company ${n}`;
+export const companyName = (n) => `Company ${n}`;
 const companyDomain = (n) => `techcompany${n}.example`;
 
 // How far a past evaluation got, in order.

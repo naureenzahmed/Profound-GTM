@@ -1,5 +1,5 @@
 // Workspace goals, on Activity Mapping by Workspaces: what our customers use their workspaces for, compared
-// to what the tech companies on Accounts would use one for. A goal that is rarer with our customers than with
+// to what the companies on Accounts would use one for. A goal that is rarer with our customers than with
 // the companies we could sell to is a gap.
 // SAMPLE DATA: both sides are made up. The workspaces are the ones in the spreadsheet, and the companies are
 // the ones in the Analysis Table in Sales Operations.
@@ -59,7 +59,7 @@ function summaryHtml(rows) {
         <p>${pct(low.market)} of the companies on Accounts would use us for this, but it is only ${pct(low.ours)} of our workspaces.</p>
       </div>` : ''}
     </div>
-    <p class="ct-from ct-how">Points are the difference between each goal’s share of our workspaces and its share of the ${num(companies().length)} tech companies on Accounts.</p>`;
+    <p class="ct-from ct-how">Points are the difference between each goal’s share of our workspaces and its share of the ${num(companies().length)} companies on Accounts.</p>`;
 }
 
 function boxHtml(g, widest, total) {

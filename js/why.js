@@ -48,7 +48,7 @@ const WHY = {
     ],
   },
   matrix: {
-    goal: 'Know which tech companies to go after next.',
+    goal: 'Know which companies to go after next.',
     points: [
       ['Heat map of our territories', 'We find new leads faster'],
       ['Filters, correlations, and qualification', 'Higher hit rates'],

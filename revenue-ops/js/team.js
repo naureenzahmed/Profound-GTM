@@ -8,54 +8,54 @@ import { SIGNED } from '../../js/accountStatus.js';
 import { load } from '../../js/store.js';
 import { CUSTOMERS } from './customer-list.js';
 
-// SAMPLE DATA: everything here (names, roles, hours, accounts, start dates) is made up, so replace it with real
+// SAMPLE DATA: the names are our real team, but everything else here (roles, hours, accounts, start dates) is made up, so replace it with real
 // figures.
 // hours: a typical week's committed hours, split by kind of work.
 // weeks: committed hours for each of the next six weeks (WEEKS below). Add away: 2 to show someone as on
 // leave in the third of them.
 const PEOPLE = [
   {
-    name: 'Taylor Osei', role: 'Customer success lead',
+    name: 'Kate Della Pietra', role: 'GTM Associate',
     hours: { onboarding: 6, renewals: 12, support: 12, checkins: 8 },
     weeks: [38, 40, 30, 38, 36, 36],
   },
   {
-    name: 'Rowan Kim', role: 'Onboarding lead',
+    name: 'Katrina Winfield', role: 'GTM Associate',
     hours: { onboarding: 4, renewals: 8, support: 10, checkins: 6 },
     weeks: [30, 32, 22, 30, 34, 32],
   },
   {
-    name: 'Kai Fischer', role: 'Analytics specialist',
+    name: 'Rosanna Gao', role: 'GTM Enablement',
     hours: { onboarding: 2, renewals: 6, support: 12, checkins: 4 },
     weeks: [24, 24, 18, 26, 28, 28],
   },
   {
-    name: 'Robin Adeyemi', role: 'Support manager',
+    name: 'Joe Stephan', role: 'GTM Associate Manager',
     hours: { onboarding: 12, renewals: 10, support: 14, checkins: 8 },
     weeks: [44, 46, 32, 44, 42, 40],
   },
   {
-    name: 'Alex Marin', role: 'Content strategy lead',
+    name: 'Jessica Wong', role: 'GTM Enablement',
     hours: { onboarding: 4, renewals: 10, support: 10, checkins: 6 },
     weeks: [30, 32, 24, 30, 30, 32],
   },
   {
-    name: 'Parker Singh', role: 'Agency partnerships lead',
+    name: 'Nick Phillips', role: 'GTM Associate Manager',
     hours: { onboarding: 4, renewals: 12, support: 12, checkins: 8 },
     weeks: [36, 38, 28, 36, 36, 34],
   },
   {
-    name: 'Hayden Moss', role: 'Workspace setup lead',
+    name: 'John Moutopoulos', role: 'GTM Associate',
     hours: { onboarding: 14, renewals: 4, support: 6, checkins: 4 },
     weeks: [28, 30, 22, 34, 34, 30],
   },
   {
-    name: 'Noel Castro', role: 'Onboarding specialist',
+    name: 'Mitch Thompson', role: 'GTM Associate',
     hours: { onboarding: 6, renewals: 2, support: 8, checkins: 2 },
     weeks: [18, 20, 12, 22, 24, 26],
   },
   {
-    name: 'Emerson Blake', role: 'Technical SEO lead',
+    name: 'Nicholas Jeffrey', role: 'GTM Associate',
     hours: { onboarding: 2, renewals: 8, support: 14, checkins: 6 },
     weeks: [30, 30, 20, 28, 30, 30],
   },
@@ -65,15 +65,9 @@ const PEOPLE = [
 // as leading other people. What is left is what they can give to accounts. ASSUMPTIONS: change the hours here.
 const FULL_WEEK = 40;
 const ROLE_TIME = {
-  'Support manager': [6, 'managing the support team'],
-  'Content strategy lead': [5, 'reviewing the team’s content'],
-  'Customer success lead': [4, 'coaching the customer success managers'],
-  'Onboarding lead': [4, 'reviewing new setups'],
-  'Agency partnerships lead': [3, 'reviewing agency plans'],
-  'Workspace setup lead': [3, 'training on workspace setup'],
-  'Technical SEO lead': [3, 'reviewing crawler and tracking setups'],
-  'Analytics specialist': [2, 'training and admin'],
-  'Onboarding specialist': [1, 'training'],
+  'GTM Associate Manager': [6, 'managing the GTM team'],
+  'GTM Enablement': [4, 'setting up the GTM systems and operations'],
+  'GTM Associate': [4, 'outbound prospecting and booking meetings'],
 };
 // The customers are shared out in the order they joined.
 const TEAM = PEOPLE.map((m, i) => {
@@ -88,7 +82,7 @@ const WEEKS = [0, 7, 14, 21, 28, 35];
 
 // The clients we onboard next are the signed contracts on Weekly Pipeline, the earliest signed first: one each
 // Monday from next week, shared between these people in turn. SAMPLE DATA: the dates and who takes each one.
-const ONBOARDERS = ['Hayden Moss', 'Noel Castro', 'Kai Fischer', 'Emerson Blake', 'Rowan Kim'];
+const ONBOARDERS = ['John Moutopoulos', 'Mitch Thompson', 'Rosanna Gao', 'Nicholas Jeffrey', 'Katrina Winfield'];
 const onboardings = () => allDeals(load()).filter((d) => d.status === SIGNED).sort((a, b) => b.days - a.days)
   .map((d, i) => ({ company: d.a.name, who: ONBOARDERS[i % ONBOARDERS.length], start: 7 * (i + 1) })).filter((o) => o.start <= WEEKS[WEEKS.length - 1]);
 

@@ -36,7 +36,7 @@ const SENDERS = {
   linkedin: {
     title: 'LinkedIn/HeyReach Sender',
     desc: 'Which LinkedIn account sends for each rep through HeyReach and the sequences it is in.',
-    options: REPS.map((name) => ({ name, off: name === 'Jamie Ortega' })),
+    options: REPS.map((name) => ({ name, off: name === 'GTM Lead 6' })),
     engaged: [[FOLLOW_UP, FIRST_TOUCH], [WENT_QUIET], [FOLLOW_UP, WENT_QUIET, FIRST_TOUCH], [FIRST_TOUCH], [FOLLOW_UP], [FIRST_TOUCH], [WENT_QUIET, FIRST_TOUCH]],
   },
   email: {

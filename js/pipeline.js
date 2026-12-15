@@ -32,7 +32,7 @@ const QUALIFY = [
   {
     name: 'MQL', full: 'Marketing qualified lead',
     lead: 'A company that fits us and has shown interest on its own. All three must be true:',
-    rules: ['It is a tech company in the United States', 'We know its industry and size, so we can match it to an offering', 'In the last 30 days, someone there visited our website, searched for us on Google, or interacted with one of our posts'],
+    rules: ['It is a company in the United States', 'We know its industry and size, so we can match it to an offering', 'In the last 30 days, someone there visited our website, searched for us on Google, or interacted with one of our posts'],
     next: 'A GTM lead reaches out within one working day.',
   },
   {

@@ -61,20 +61,24 @@ const KIND = 'What they need';
 const PROGRESS = 'Progress';
 const WHERE = 'Who and where';
 
+// The groupings, shared with Pull analytics on the same page (companyAnalytics.js).
+export const COMPANY_DIMENSIONS = {
+  goal: { ...goal, section: KIND },
+  use: { ...use, section: KIND, within: true }, // each use belongs to one goal
+  engine: { ...engine, section: KIND },
+  offering: { section: PROGRESS, label: 'Best-fit offering', order: OFFERING_NAMES },
+  stage: { section: PROGRESS, label: 'Stage', order: [...STAGES].sort((a, b) => STAGE_RANK[a] - STAGE_RANK[b]) },
+  source: { section: PROGRESS, label: 'Lead source', order: LEAD_SOURCES },
+  month: { ...month, section: PROGRESS, label: 'Month of buying signal' },
+  area: { section: WHERE, label: 'Industry', order: AREAS.map((a) => a.name) },
+  state: { section: WHERE, label: 'State', order: [...new Set(companies().map((c) => c.state))].sort() },
+};
+
 export const salesPivot = createPivot({
   storeKey: 'profound-gtm-sales-pivot',
   records: companies,
-  dimensions: {
-    goal: { ...goal, section: KIND },
-    use: { ...use, section: KIND, within: true }, // each use belongs to one goal
-    engine: { ...engine, section: KIND },
-    offering: { section: PROGRESS, label: 'Best-fit offering', order: OFFERING_NAMES },
-    stage: { section: PROGRESS, label: 'Stage', order: [...STAGES].sort((a, b) => STAGE_RANK[a] - STAGE_RANK[b]) },
-    source: { section: PROGRESS, label: 'Lead source', order: LEAD_SOURCES },
-    month: { ...month, section: PROGRESS, label: 'Month of buying signal' },
-    area: { section: WHERE, label: 'Industry', order: AREAS.map((a) => a.name) },
-    state: { section: WHERE, label: 'State', order: [...new Set(companies().map((c) => c.state))].sort() },
-  },
+  dimensions: COMPANY_DIMENSIONS,
+
   measures: {
     companies: { section: 'Companies', label: 'Number of companies', format: 'count', aggs: ['count'], plain: true },
     employees: { section: 'Companies', label: 'Number of employees', format: 'number', aggs: ['sum', 'average', 'min', 'max'] },
@@ -85,7 +89,7 @@ export const salesPivot = createPivot({
   fieldsTitle: 'Analysis Table fields',
   totalsChoice: false,
   noun: 'companies',
-  intro: 'Slice tech companies by what they would use us for, the offering that fits them, how far along they are, and who and where they are',
+  intro: 'Slice companies by what they would use us for, the offering that fits them, how far along they are, and who and where they are',
   note: 'Sample data. Estimated revenue is each company’s own revenue for one year.',
   linkedExample: 'use and goal',
   linked: new Set(['use|goal']),

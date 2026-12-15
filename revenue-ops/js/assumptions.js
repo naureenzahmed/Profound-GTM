@@ -120,7 +120,7 @@ export function assumptionsView() {
           <p class="hypo">* These numbers are hypothetical.</p>
           <p class="hypo">* All numbers are fake, including the ones next to real customer names.</p>
           <p class="hypo">* All prospects and users are anonymized.</p>
-          <p class="hypo">* The names of our team are made up, and the responsibilities are hypothetical and based on job titles.</p>
+          <p class="hypo">* The names of our team are real, but their numbers, hours, and responsibilities are made up and based on job titles.</p>
           <p class="hypo">* Our current outbound strategy is mass outbound.</p>
         </div>
       </div>

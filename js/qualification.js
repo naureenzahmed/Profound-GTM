@@ -94,7 +94,7 @@ export function renderQualification(el, { search }) {
     </div>
 
     <h3 class="h2 q-h">By rep</h3>
-    <p class="section-desc" style="max-width:860px">We only count an answer when it starts with a yes or a no. The last column shows the deals where it doesn’t, so those are left out of the rates. If a rep has a number there, they did write the qualification, but it still needs a clear yes or no.</p>
+    <p class="section-desc" style="max-width:860px">We only count the responses with clear positive or negative interest.</p>
     <div class="table-wrap">
       <table class="data q-table">
         <thead><tr><th>Rep</th><th class="r">Qualified</th>${BANT.map((b) => `<th class="r">${b}</th>`).join('')}<th class="r">Needs a verdict</th></tr></thead>

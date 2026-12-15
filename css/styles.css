@@ -631,3 +631,28 @@ table.data td:last-child, table.data td.r { white-space: nowrap; }
 .tl-error:empty { display: none; }
 .tl-remove { margin-right: auto; }
 @media (max-width: 600px) { .tl-form :is(.tl-two, fieldset) { grid-template-columns: 1fr; } }
+
+/* LinkedIn pop-up: options in labelled sections, and the length of a connection request. */
+.q-options + .q-options { margin-top: 16px; }
+.q-options .q-group { padding: 0; margin-bottom: 8px; font-size: 13px; font-weight: 500; color: var(--muted); text-transform: none; }
+.q-count { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.q-count.over { color: #b42318; }
+
+/* Pull analytics, above the Analysis Table on Activity Mapping. */
+.mx-an .an { margin: 24px 0 0; }
+
+/* Enrichment and Sequencing: click a name to make their parts of the charts glow, double-click to take them off. */
+.sq-name { all: unset; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; border-radius: 6px; padding: 2px 6px; margin: -2px -6px; user-select: none; }
+.sq-name:hover { background: rgba(0,0,0,.05); }
+.sq-name:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.sq-name[aria-pressed="true"] { background: rgba(0,0,0,.07); font-weight: 600; }
+.sq-name.off, .sq-reps tr.off .sq-name { opacity: .45; text-decoration: line-through; }
+.sq-reps tbody th .sq-name i { margin-right: 4px; }
+.sq-seg { transition: opacity .2s; }
+.sq-chart.focusing .sq-seg { opacity: .18; }
+.sq-chart.focusing .sq-seg.glow { opacity: 1; filter: drop-shadow(0 0 4px var(--c)) drop-shadow(0 0 9px var(--c)); animation: sq-glow 1.6s ease-in-out infinite; }
+@keyframes sq-glow { 50% { filter: drop-shadow(0 0 2px var(--c)) drop-shadow(0 0 4px var(--c)); } }
+@media (prefers-reduced-motion: reduce) { .sq-chart.focusing .sq-seg.glow { animation: none; } }
+.sq-reps tbody tr.glow th, .sq-reps tbody tr.glow td { box-shadow: inset 0 1px 0 var(--ink), inset 0 -1px 0 var(--ink); }
+.sq-reps tr.off td { opacity: .45; }
+.sq-how { margin-top: 6px; }
