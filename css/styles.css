@@ -656,3 +656,4 @@ table.data td:last-child, table.data td.r { white-space: nowrap; }
 .sq-reps tbody tr.glow th, .sq-reps tbody tr.glow td { box-shadow: inset 0 1px 0 var(--ink), inset 0 -1px 0 var(--ink); }
 .sq-reps tr.off td { opacity: .45; }
 .sq-how { margin-top: 6px; }
+.sq-sum.mine { font-weight: 700; paint-order: stroke; stroke: var(--card, #fff); stroke-width: 4px; }

@@ -236,6 +236,15 @@ function glow(el) {
   const on = ui.focus;
   el.querySelectorAll('.sq-chart').forEach((c) => c.classList.toggle('focusing', Boolean(on)));
   el.querySelectorAll('.sq-seg').forEach((r) => r.classList.toggle('glow', r.dataset.rep === on));
+  // The number on top of each bar becomes the focused rep's own, in their colour, and goes back to the total after.
+  const color = SERIES.find((x) => x.name === on)?.color;
+  el.querySelectorAll('.sq-col').forEach((col) => {
+    const label = col.querySelector('.sq-sum');
+    const mine = col.querySelector('.sq-seg.glow');
+    label.textContent = on ? num(Number(mine?.dataset.v || 0)) : label.dataset.total;
+    label.classList.toggle('mine', Boolean(on));
+    label.style.fill = on ? color : '';
+  });
   el.querySelectorAll('[data-rep]').forEach((b) => {
     const me = b.dataset.rep === on;
     if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', String(me));
@@ -280,13 +289,13 @@ function chart(cols, label) {
             if (!v) return '';
             const h = v * scale;
             base -= h;
-            return `<rect class="sq-seg" data-rep="${SERIES[k].name}" x="${cx - bw / 2}" y="${base}" width="${bw}" height="${Math.max(1, h - GAP)}" rx="${Math.min(2, h / 3)}" fill="${SERIES[k].color}" style="--c:${SERIES[k].color}"/>`;
+            return `<rect class="sq-seg" data-rep="${SERIES[k].name}" data-v="${v}" x="${cx - bw / 2}" y="${base}" width="${bw}" height="${Math.max(1, h - GAP)}" rx="${Math.min(2, h / 3)}" fill="${SERIES[k].color}" style="--c:${SERIES[k].color}"/>`;
           }).join('');
           const list = c.values.map((v, k) => (v ? `${SERIES[k].name} ${v}` : '')).filter(Boolean).join(', ');
           return `<g class="sq-col" data-i="${i}" tabindex="0" role="img" aria-label="${c.full}${c.open ? ', still going' : ''}: ${c.sum}. ${list}">
             <rect x="${slot * i}" y="0" width="${slot}" height="${H}" class="sq-hit"/>
             <g ${c.open ? 'opacity=".45"' : ''}>${segs}</g>
-            <text x="${cx}" y="${base - 8}" text-anchor="middle" class="sq-sum">${num(c.sum)}</text>
+            <text x="${cx}" y="${base - 8}" text-anchor="middle" class="sq-sum" data-total="${num(c.sum)}">${num(c.sum)}</text>
             <text x="${cx}" y="${H - 8}" text-anchor="middle" class="sq-x">${c.label}${c.open ? '*' : ''}</text>
           </g>`;
         }).join('')}
