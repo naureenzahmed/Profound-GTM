@@ -18,7 +18,7 @@ export const daysBack = (n) => { const d = new Date(TODAY); d.setDate(d.getDate(
 
 // A deal is at risk when any of these is true.
 export const STUCK_DAYS = 30;
-const LATE = new Set(OPEN_STATUSES.slice(OPEN_STATUSES.indexOf('Pricing meeting')));
+const LATE = new Set(OPEN_STATUSES.slice(OPEN_STATUSES.indexOf('Pilot meeting')));
 const noDecisionMaker = (a) => committee(a).find((r) => r.key === 'dm').state === 'gap';
 const risksOf = (a, status, days) => [
   days > STUCK_DAYS && 'Stuck in stage',

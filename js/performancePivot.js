@@ -34,7 +34,7 @@ function between(rows, [from, to], mem) {
   const start = dayNumber(from);
   const end = dayNumber(to);
   const all = companies();
-  // Discovery meetings, the same ones as in the chart further down the page.
+  // Discovery meetings and cold calls, the same ones as in the chart further down the page.
   const booked = new Set(allMeetings(mem).filter((m) => m.type === 'discovery' && m.day >= start && m.day <= end).map((m) => m.account));
   return rows.map(({ account, lead, events }, i) => {
     const row = { lead, offering: fitOf(account).name, ...Object.fromEntries([...Object.keys(BANDS), ...Object.keys(VALUES)].map((k) => [k, 0])) };

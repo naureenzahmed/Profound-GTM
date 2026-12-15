@@ -138,7 +138,7 @@ export function renderPipeline(el, { search }) {
     ${movesTable(moved)}
 
     <h2 class="h2 q-h">What is at risk</h2>
-    <p class="section-desc">A deal is at risk when it has been in the same stage for more than ${STUCK_DAYS} days, when the company went quiet, or when it is at the pricing meeting or later and we have no decision maker.</p>
+    <p class="section-desc">A deal is at risk when it has been in the same stage for more than ${STUCK_DAYS} days, when the company went quiet, or when it is at the pilot meeting or later and we have no decision maker.</p>
     ${dealTable(risky, ui.riskLimit, 'riskLimit', 'Nothing is at risk.')}
 
     <h2 class="h2 q-h">Deals by step</h2>

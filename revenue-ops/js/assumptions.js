@@ -48,11 +48,10 @@ const STACK = [
 // The sales process, in order, also shown on Weekly Pipeline. There is one step for each status in
 // js/accountStatus.js, in the same order.
 export const SALES_PROCESS = [
-  { name: 'Discovery meeting', what: 'Understand the prospect’s needs and show how often AI answers mention them.' },
-  { name: 'Security meeting', what: 'Go through single sign-on, SOC 2, and how their data will be stored.' },
-  { name: 'Pricing meeting', what: 'Agree on how many workspaces they need, at brand or agency pricing.' },
-  { name: 'Contract review', what: 'The company reviews the contract.' },
-  { name: 'Negotiations', what: 'Agree on the final terms.' },
+  { name: 'Discovery / cold call', what: 'Understand the prospect’s needs and show how often AI answers mention them.' },
+  { name: 'Demo meeting', what: 'Show Profound on their own brand: how they show up in AI answers, and against which competitors.' },
+  { name: 'Pilot meeting', what: 'Agree on a short pilot, with the prompts, competitors, and results that would make it a success.' },
+  { name: 'Pricing and negotiations', what: 'Agree on how many workspaces they need, at brand or agency pricing, and on the final terms.' },
   { name: 'Signed contract and onboarding', what: 'The contract is signed, the deal is closed won, and we set up their first workspaces.' },
 ];
 
@@ -98,7 +97,8 @@ const pricingBox = (n) => box(n, 'Pricing model', `
 const stackBox = (n) => box(n, 'Software currently in our stack', list(STACK.map((s) => [s.name, s.use || ''])));
 
 const salesBox = (n) => box(n, 'Our sales process', `
-      <ol class="as-stack as-steps">${SALES_PROCESS.map((s) => `<li><b>${s.name}</b>${s.what}</li>`).join('')}</ol>`);
+      <ol class="as-stack as-steps">${SALES_PROCESS.map((s) => `<li><b>${s.name}</b>${s.what}</li>`).join('')}</ol>
+      <p class="as-flag">If there is a faster path to a signed contract and onboarding, take it. A prospect can skip any step they don’t need.</p>`);
 
 // The two ways an agency can bring us a client, also shown on Referral Tracking.
 export const REFERRAL_ROWS = [
@@ -106,11 +106,7 @@ export const REFERRAL_ROWS = [
   { key: 'direct', name: 'The client signs with us', agency: `${REFERRAL.commission * 100}% of the first year`, pays: PRICING.brand.perWorkspace, what: `The client pays brand pricing, at ${money(PRICING.brand.perWorkspace)} a month. The agency gets ${REFERRAL.commission * 100}% of the first year.` },
 ];
 
-const referralBox = (n) => box(n, 'Agency referrals', `
-      <p class="as-lead">An agency can bring us a client in one of two ways. The percentage is a placeholder.</p>
-      ${list(REFERRAL_ROWS.map((r) => [r.name, r.what]))}`);
-
-const ASSUMPTIONS = [pricingBox, stackBox, salesBox, referralBox];
+const ASSUMPTIONS = [pricingBox, stackBox, salesBox];
 
 export function assumptionsView() {
   return `

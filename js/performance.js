@@ -318,7 +318,7 @@ function peopleMet(book) {
 }
 
 const SOURCE_NAMES = { 'LinkedIn message': 'LinkedIn messaging' };
-const MEETINGS = { discovery: 'Discovery', security: 'Security', pricing: 'Pricing', all: 'All meetings' };
+const MEETINGS = { discovery: 'Discovery / cold call', demo: 'Demo', pilot: 'Pilot', all: 'All meetings' };
 
 // The options, the chart and the three figures, for the type of meeting and what earned it.
 function drawDiscovery(el) {

@@ -7,10 +7,10 @@ import { LEAD_SOURCES } from './salesPivot.js';
 import { rng } from './rng.js';
 import { CUSTOMERS } from '../revenue-ops/js/customers.js';
 
-// Every discovery, security and pricing meeting we ever booked: one of each for every company that got that
+// Every discovery, demo and pilot meeting we ever booked: one of each for every company that got that
 // far. They are the same companies "How deals move from stage to stage" counts, so the totals always match.
 
-export const TYPES = { 'Discovery meeting': 'discovery', 'Security meeting': 'security', 'Pricing meeting': 'pricing' };
+export const TYPES = { 'Discovery / cold call': 'discovery', 'Demo meeting': 'demo', 'Pilot meeting': 'pilot' };
 
 // What can earn a meeting, and how often it does: the lead sources in the Analysis Table on Activity Mapping,
 // plus people who looked around the website or signed up on it.

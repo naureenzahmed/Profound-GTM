@@ -1,5 +1,4 @@
 import { STATUSES, SIGNED, statusOf } from './accountStatus.js';
-import { rng } from './rng.js';
 import { CUSTOMERS } from '../revenue-ops/js/customers.js';
 
 // "How deals move from stage to stage" on Performance: how many companies reached each stage, and how many
@@ -9,10 +8,9 @@ import { CUSTOMERS } from '../revenue-ops/js/customers.js';
 export const JOURNEY = ['MQL', 'SQL', ...STATUSES];
 const at = (stage) => JOURNEY.indexOf(stage);
 
-// How far a past deal got, from the history on Accounts. "Reached legal" covers two stages here, so about
-// one in three is counted at Negotiations. SAMPLE DATA: which ones is made up.
-const FURTHEST = { 'was qualified': 'SQL', 'meeting booked': 'Discovery meeting', 'meeting happened': 'Discovery meeting', 'reached scoping': 'Security meeting', 'reached pricing': 'Pricing meeting' };
-export const pastStage = (a) => FURTHEST[a.history.furthest] || (rng(`legal-${a.name}`)() < 0.35 ? 'Negotiations' : 'Contract review');
+// How far a past deal got, from the history on Accounts. "Reached legal" counts as Pricing and negotiations.
+const FURTHEST = { 'was qualified': 'SQL', 'meeting booked': 'Discovery / cold call', 'meeting happened': 'Discovery / cold call', 'reached scoping': 'Demo meeting', 'reached pricing': 'Pilot meeting' };
+export const pastStage = (a) => FURTHEST[a.history.furthest] || 'Pricing and negotiations';
 
 // leads is one { account, mql, sql } per company; mem is what this browser remembers.
 export function stageMoves(leads, mem) {
@@ -45,12 +43,12 @@ export function funnelView(leads, mem) {
   const next = (r) => JOURNEY[at(r.stage) + 1];
   const top = rows[0].reached;
   const signed = rows[rows.length - 1].reached;
-  const meetings = rows[at('Discovery meeting')];
+  const meetings = rows[at('Discovery / cold call')];
   return `
     <div class="stat-row fn-stats">
       <div class="stat"><span>Biggest drop</span><b>${worst.stage} to ${next(worst)}</b><small>Only ${pct(worst.rate)} move on: ${int(worst.moved)} of ${int(worst.reached)} companies</small></div>
       <div class="stat"><span>Best step</span><b>${best.stage} to ${next(best)}</b><small>${pct(best.rate)} move on: ${int(best.moved)} of ${int(best.reached)} companies</small></div>
-      <div class="stat"><span>Discovery meeting to signed contract</span><b>${pct(signed / meetings.reached)}</b><small>${int(signed)} of ${int(meetings.reached)} companies</small></div>
+      <div class="stat"><span>Discovery / cold call to signed contract</span><b>${pct(signed / meetings.reached)}</b><small>${int(signed)} of ${int(meetings.reached)} companies</small></div>
       <div class="stat"><span>MQL to signed contract</span><b>${((signed / top) * 100).toFixed(1)}%</b><small>${int(signed)} of ${int(top)} companies</small></div>
     </div>
     <div class="table-wrap">
