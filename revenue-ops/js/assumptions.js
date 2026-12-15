@@ -11,7 +11,7 @@ export const PRICING = {
   brand: {
     title: 'Brands', plan: 'Enterprise', perWorkspace: 1000,
     means: 'One workspace is one product',
-    includes: ['Tailored prompt tracking', 'Up to 11 answer engines', 'AI Marketer credits', 'Agent Analytics', 'Unlimited seats', 'SSO and SOC 2', 'API and exports', 'Dedicated support'],
+    includes: ['Tailored prompt tracking', 'Up to 11 answer engines', 'AI Marketer agents and credits', 'Agent Analytics', 'Unlimited seats', 'SSO and SOC 2', 'API and exports', 'Dedicated support'],
     example: { who: 'Brand with', workspaces: 4, what: 'products' },
   },
   agency: {

@@ -1,4 +1,4 @@
-// Sample data, anonymized: companies in the United States, named Company N, with Person N. The GTM leads are in team.js. Replace with HubSpot data once connected.
+// Sample data, anonymized: tech, retail, travel and pharmaceutical companies in the United States, named Company N, with Person N. The GTM leads are in team.js. Replace with HubSpot data once connected.
 import { GTM_LEADS } from './team.js';
 import { rng } from './rng.js';
 
@@ -13,16 +13,20 @@ export const STAGES = ['Hot', 'Engaged', 'Aware', 'Unaware'];
 // What a company makes. share is how many of the sample companies do, and goal is what they would most often
 // use us for, one of the goals in Revenue Operations (workspaces-data.js).
 export const AREAS = [
-  { name: 'Business software', share: 0.27, goal: 'Brand visibility' },
-  { name: 'Developer tools', share: 0.11, goal: 'Website and crawlers' },
-  { name: 'Fintech', share: 0.13, goal: 'Brand visibility' },
-  { name: 'Data and AI', share: 0.12, goal: 'Prompt research' },
-  { name: 'Cybersecurity', share: 0.09, goal: 'Content' },
-  { name: 'Marketing tech', share: 0.08, goal: 'Content' },
-  { name: 'Health tech', share: 0.07, goal: 'Citations and PR' },
-  { name: 'HR tech', share: 0.05, goal: 'Content' },
-  { name: 'E-commerce tech', share: 0.04, goal: 'Shopping' },
-  { name: 'Education tech', share: 0.04, goal: 'Citations and PR' },
+  { name: 'Business software', share: 0.22, goal: 'Brand visibility' },
+  { name: 'Developer tools', share: 0.09, goal: 'Website and crawlers' },
+  { name: 'Fintech', share: 0.11, goal: 'Brand visibility' },
+  { name: 'Data and AI', share: 0.10, goal: 'Prompt research' },
+  { name: 'Cybersecurity', share: 0.07, goal: 'Content' },
+  { name: 'Marketing tech', share: 0.07, goal: 'Content' },
+  { name: 'Health tech', share: 0.06, goal: 'Citations and PR' },
+  { name: 'HR tech', share: 0.04, goal: 'Content' },
+  { name: 'E-commerce tech', share: 0.03, goal: 'Shopping' },
+  { name: 'Education tech', share: 0.03, goal: 'Citations and PR' },
+  // The industries Profound has its own pages for, on tryprofound.com.
+  { name: 'Retail', share: 0.07, goal: 'Shopping' },
+  { name: 'Travel and hospitality', share: 0.06, goal: 'Brand visibility' },
+  { name: 'Pharmaceuticals', share: 0.05, goal: 'Citations and PR' },
 ];
 export const AREA_NAMES = AREAS.map((a) => a.name);
 

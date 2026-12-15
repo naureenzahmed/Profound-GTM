@@ -172,8 +172,8 @@ function writeEmail(a, p, sources, notes, feedback, kind) {
   const opening = SOURCES.map(([k]) => k).filter((k) => sources.has(k) && !style.drop.has(k)).map((k) => facts[k].line);
   const why = style.tone === 'friendly'
     ? `Lots of ${a.area.toLowerCase()} teams are curious how often ChatGPT, Perplexity, and Google’s AI answers bring them up, and who shows up instead.`
-    : `Many ${a.area.toLowerCase()} teams want to know how often ChatGPT, Perplexity, and Google’s AI answers mention them, and which competitors appear instead.`;
-  const more = `Profound tracks this across 11 answer engines and shows which pages and sources AI answers rely on, so the team knows what to fix first.`;
+    : `Many ${a.area.toLowerCase()} teams want to know how often ChatGPT, Perplexity, and Google’s AI answers mention them, which competitors appear instead, and what to change so they show up more.`;
+  const more = `Profound tracks this across 11 answer engines and shows which pages and sources AI answers rely on. Then its AI Marketer agents do the work: they rewrite the pages that are losing citations, write new content for the questions people ask AI, and draft outreach to the sites AI answers quote.`;
   const ask = {
     meeting: style.tone === 'formal' ? `Would you be open to a 15-minute call to review where ${a.name} appears in AI answers?` : `Would a 15-minute look at where ${a.name} shows up in AI answers be useful?`,
     soft: `If it would help, I can send a short report on where ${a.name} shows up in AI answers. No call needed.`,

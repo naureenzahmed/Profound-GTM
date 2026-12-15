@@ -31,7 +31,7 @@ export const GOALS = [
   ['Shopping', 8, 1.15, [['Product listings', 55], ['Shopping answers', 45]]],
 ];
 // Shopping is mostly for the customers that sell products.
-const SELLS_PRODUCTS = ['Healthcare', 'Automotive', 'Agency', 'Travel', 'E-commerce tech'];
+const SELLS_PRODUCTS = ['Healthcare', 'Automotive', 'Agency', 'Travel', 'E-commerce tech', 'Retail', 'Travel and hospitality', 'Pharmaceuticals'];
 
 // Prompts tracked each day, how common the size is, and the days to first insights and from there to the goal.
 const SIZES = [
