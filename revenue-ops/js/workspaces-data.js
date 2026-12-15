@@ -1,6 +1,6 @@
 // SAMPLE DATA: made-up workspaces for the pivot table and the workspaces spreadsheet on Activity Mapping. A
-// workspace is where a customer tracks and improves how AI answers talk about one brand, product line or
-// region, or one client of an agency. Each one has a goal and a use, a size, a main answer engine, a market,
+// workspace is where a customer tracks and improves how AI answers talk about one product of a brand, or one
+// product of an agency's client. Each one has a goal and a use, a size, a main answer engine, a market,
 // a stage, who handles it, where it came from, how visible the brand is, what it costs and how long each
 // step took.
 // They are opened month by month so that the open workspaces times their monthly price are always exactly the
@@ -72,7 +72,7 @@ const LEADS = TEAM.filter((t) => !GTM_LEADS.includes(t.name)).map((t, i) => [t.n
 
 // Each lead runs a team of customer success managers, with enough of them that nobody has more open
 // workspaces than this. ASSUMPTION: change the limit here.
-export const MOST_WORKSPACES = 25;
+export const MOST_WORKSPACES = 50;
 
 const DAY = 864e5;
 const today0 = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
@@ -127,7 +127,7 @@ const PULLS = CUSTOMERS.map((c) => [c, pullOf(c)]);
 
 // The next customer joins once this many workspaces are open, so that all of them have joined by the time
 // last year ends.
-const JOINS_EVERY = 1.25;
+const JOINS_EVERY = 2.6;
 
 // Opens workspaces until the open ones cost as much each month as that month's revenue.
 function opened() {
@@ -139,7 +139,12 @@ function opened() {
     while (monthly < revenue) {
       const n = out.length;
       const r = rng(`opened-${n}`);
-      const joined = PULLS.slice(0, 1 + Math.floor(n / JOINS_EVERY)).filter(([c]) => priceOf(c.plan) <= revenue - monthly);
+      // A price only fits when what is left can still be filled exactly, so $500 is never left over.
+      const left = revenue - monthly;
+      const fits = ([c]) => priceOf(c.plan) <= left && left - priceOf(c.plan) !== 500;
+      let joined = PULLS.slice(0, 1 + Math.floor(n / JOINS_EVERY)).filter(fits);
+      // If nobody who has joined fits, the next customer on the other plan joins now.
+      if (!joined.length) joined = [PULLS.find(fits)];
       const [customer] = joined.find(([c]) => !started.has(c)) || pick(r, joined);
       started.add(customer);
       monthly += priceOf(customer.plan);

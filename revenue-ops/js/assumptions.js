@@ -4,21 +4,21 @@ import { markIcon } from '../../js/switcher.js';
 
 // Pricing: one price for brands and one for agencies, for each workspace, each month.
 // PLACEHOLDER PRICES: tryprofound.com only says "Custom" for both plans, so change perWorkspace to the real
-// ones here and every page follows. The graph on Forecasting & Client Management is in steps of $1,500, so if
-// the new prices don't divide into it, update the monthly figures in forecasting.js as well.
+// ones here and every page follows. The graph on Forecasting & Client Management is in steps of $500, so if
+// the new prices can't add up to it, update the monthly figures in forecasting.js as well.
 // What each plan covers is from tryprofound.com/pricing.
 export const PRICING = {
   brand: {
-    title: 'Brands', plan: 'Enterprise', perWorkspace: 3000,
-    means: 'One workspace is one brand, product line, or region',
+    title: 'Brands', plan: 'Enterprise', perWorkspace: 1000,
+    means: 'One workspace is one product',
     includes: ['Tailored prompt tracking', 'Up to 11 answer engines', 'AI Marketer credits', 'Agent Analytics', 'Unlimited seats', 'SSO and SOC 2', 'API and exports', 'Dedicated support'],
-    example: { who: 'Brand with', workspaces: 4, what: 'product lines' },
+    example: { who: 'Brand with', workspaces: 4, what: 'products' },
   },
   agency: {
     title: 'Agencies', plan: 'Agency Enterprise', perWorkspace: 1500,
-    means: 'One workspace is one client',
+    means: 'One workspace is one product of one client',
     includes: ['Agency mode to manage workspaces', 'Tailored client workspaces', 'Pitch workspaces for prospects', 'Consolidated billing', 'Dedicated agency partner', 'Go-to-market support', 'Premium Slack support'],
-    example: { who: 'Agency with', workspaces: 20, what: 'clients' },
+    example: { who: 'Agency with', workspaces: 20, what: 'client products' },
   },
 };
 export const priceOf = (plan) => PRICING[plan].perWorkspace;

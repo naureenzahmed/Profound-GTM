@@ -25,7 +25,7 @@ CUSTOMERS.forEach((c) => {
   c.before = list.filter((w) => w.daysOpen >= RECENT).length;
   c.growth = c.before ? c.open / c.before : null; // null: all of them are new
   c.potential = Math.round(c.open / (c.share / 100));
-  c.currentUsers = Math.round(4 + c.open * (0.6 + rng(`users-at-${c.company}`)() * 0.8));
+  c.currentUsers = Math.round(4 + c.open * (0.3 + rng(`users-at-${c.company}`)() * 0.4));
 });
 
 // Expected revenue adds up to the graph's full-year forecast, and current revenue to what has come in so far

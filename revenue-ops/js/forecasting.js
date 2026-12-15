@@ -9,7 +9,7 @@ import { rng } from '../../js/rng.js';
 // `full` is the fake full-month actual, shared out over the days of the month.
 // Revenue grows 10x from January to November and totals about $10M by
 // Dec 10, 2026. Every figure is a whole number of workspaces at the monthly prices
-// in assumptions.js, so keep the actuals in steps of $1,500.
+// in assumptions.js, so keep the actuals in steps of $500.
 const MONTHS = [
   { m: 'Jan', full: 205500, forecast: 205000 },
   { m: 'Feb', full: 270000, forecast: 260000 },
